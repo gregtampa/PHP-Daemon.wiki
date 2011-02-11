@@ -27,6 +27,7 @@ From there, if you look at the Example daemon you'll get a quick idea of all you
 
 ## How Can I Control the Run Loop? 
 You have several options to control/break the run loop from your application code. 
+
 1. Graceful Shutdown. When a kill [pid] signal is sent to your daemon, it will do a graceful shutdown: It will finish the current iteration of the while() loop, run its destructors, and exit cleanly. There is an exception to it: If you've used the fork() method to create child processes, they may continue to run after the daemon has exited. You can Mimic this signal by calling $this->shutdown(true). 
 
 2. Exception. You can throw an exception from within execute() that will be caught outside the run loop and will trigger a fatal error. 
