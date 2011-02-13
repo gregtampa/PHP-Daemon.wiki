@@ -6,6 +6,7 @@ Forking is an advanced feature of the Daemon and there is no built-in mechanisms
 
 That said, he's an example. We used MailChimp to send a "Congratulations" email when somebody won an auction: 
 
+    // Loop Interval at 1 second
     protected function execute() {
        // Load the Watcher and attach the auctions this daemon is currently responsible for
        $auction_watcher = new Auction_Watcher;
