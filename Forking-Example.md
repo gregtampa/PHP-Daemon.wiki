@@ -7,33 +7,33 @@ Forking is an advanced feature of the Daemon and there is no built-in mechanisms
 That said, he's an example. We used MailChimp to send a "Congratulations" email when somebody won an auction: 
 
     protected function execute() {
+       // Load the Watcher and attach the auctions this daemon is currently responsible for
        $auction_watcher = new Auction_Watcher;
        $auction_watcher->watch( $this->auctions ); 
 
+       // Look for auctions that are ended but not closed, and close them. 
+       // We want to queue all events so we can handle them later.
        $has_queued_events = false;
        foreach($auction_watcher->auction as $auction) {
           if($auction->ended == true && $auction->closed == false) {
               $auction->close(AW_QUEUE_EVENTS);
-              $has-queued_events = true;
+              $has_queued_events = true;
           }    
        }
 
-        if($has_queued_events)
-        {
-           $chimp = MailChimp::getInstance();
-           $status = array();
-           $status_row = array("event_id" => null, "status" => null);
-           foreach($auction_watcher->queue->find(array("type"=>"notification")) as $email) {
-               $callback = array($chimp, "sendNotification");
-               $params = array($email->event->id, $email->header(), $email->body());
-           
-               // Mailchimp will do DB queries, so we need to have a valid mysql connection in the child process. 
-               // send "true" as 3rd param to have the daemon re-run the setup() method after it forks.
-               $tmp = $status_row;
-               $tmp ["status"] = $this->fork($callback, $params, true);
-               $tmp ["event_id"] = $email->event->id;
-               $status[] = $tmp;
-           }
-        }
+       // If any events are queued, send them out via mailchimp. 
+       // This will take several seconds per notification. Run each in its own process. 
+       if($has_queued_events)
+       {
+          $chimp = MailChimp::getInstance();
+          foreach($auction_watcher->queue->find(array("type"=>"notification")) as $email) {
+              $callback = array($chimp, "sendNotification");
+              $params = array($email->event->id, $email->header(), $email->body());
+          
+              // Mailchimp will do DB queries, so we need to have a valid mysql connection in the child process. 
+              // send "true" as 3rd param to have the daemon re-run the setup() method after it forks.
+              $this->fork($callback, $params, true);
+          }
+       }
     }
 
