@@ -4,7 +4,7 @@ Forking is an advanced feature of the Daemon and there is no built-in mechanisms
 
 **By forking, you are venturing into that dangerous territory. Do so at your own risk. Remember that you're building an infrastructure piece and stability is crucial.**
 
-That said, he's an example. We used MailChimp to send a "Congratulations" email when somebody won an auction: 
+That said, he's an example. We used MailChimp to send a "Congratulations" email when somebody won an auction. This is not a copy/paste, but rather a distilled real-world example that should be useful.
 
     // Loop Interval at 1 second
     protected function execute() {
