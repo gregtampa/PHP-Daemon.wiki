@@ -11,13 +11,13 @@
 * **Plugable Lock Provider: No more Memcached requirement**  
     Writing a heartbeat is an important feature for the stability of the daemon, but the mechanics of writing and reading the heartbeat should be abstracted. Core_Daemon should have no knowledge of Memcache or any other datastore. </del>
 
-    <del>- **Step One:**   
+    - <del>**Step One:**   
     Create an IHeartbeat interface. Create a Heartbeat_Memcache class, move existing Memcache code into it with as little alteration as possible. </del>
 
-    <del>- **Step Two:**   
+    - <del>**Step Two:**   
     Remove any Memcache related functionality from the Core_Daemon class. Create a IDaemonPlugin interface that exposes a way for the Daemon to query that classes dependencies during startup. Logging and Heartbeat classes must implement that interface. </del>
 
-    <del>- **Step Three:**  
+    - <del>**Step Three:**  
     Produce a couple more Heartbeat providers... Redis, Flat File, others. </del>
 
     - **Step Four:**  
