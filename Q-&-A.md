@@ -1,5 +1,8 @@
 # PHP Daemon Implementation Q&A
 
+## NOTE: This applies to v1.0.1
+## An updated version of this guide for the v1.1.0 version is forthcoming. 
+
 ## What Do I Do First? 
 The Example daemon in /App uses a config.php file that defines an autoloader and other settings. The only external class dependency that Core_Daemon has is on Core_Memcache. If you include that daemon will be satisfied. The other important file in the /App directory is error_handlers.php. You can use whatever error handling strategy you'd like, as long as you include an error handler, an uncaught exception handler, and a shutdown function. The point here is that errors do happen and this daemon needs to be as solid as possible and when it crashes it needs to do so loudly. 
 
