@@ -32,4 +32,12 @@ In v1.0.1 a 'heartbeat' feature existed but all it really was, was a lock that w
 This is maybe the next thing I'll create. I think this will probably be a done as a separate script in /Core/Utils or something like that. 
 
 * **Unit Tests**  
-Desperately Needs Unit Tests.
+Think about what parts of this library could be unit tested. 
+
+* **Better tools for forking**
+Right now, creating a child process is as easy as passing a standard PHP callback to the fork() method. However, after that, the daemon developer is on his own. Managing and communicating with the forked process is all missing from Core_Daemon. The fork() method returns a pid after a successful fork, so a daemon developer can do all of these things himself. But there are some very useful features that I'd like to build into Core_Daemon: 
+ - Use pcntl functions to keep an array of the last (100?) forked processes. Include information like status (running or not?), duration, exit code (if applicable). 
+ - Have some concept of optionally naming a forked process and using that to lookup info in the array I just mentioned. Think like "StreamReader" or "LogWriter" or something. Could also use this functionality to help manage the special socket-based Heartbeat i mentioned above. 
+ - A simple async toolkit -- maybe passing a 2nd callback into fork() that's called when the process exits? 
+ - Use a combination of the 2 to create some way to express "Create a child process called LogWriter and keep it running"
+
