@@ -1,1 +1,9 @@
-Welcome to the PHP-Daemon wiki!
+PHP Simple Daemon 
+
+## Getting Started
+* [Quick Start Guide](https://github.com/shaneharter/PHP-Daemon/wiki/Q-&-A)
+* [Explaining Daemon Startup ](https://github.com/shaneharter/PHP-Daemon/wiki/Daemon-Startup-Order-Explained )
+
+## Explaining Parallel Processing
+* [Using fork() To Create Background Processes](https://github.com/shaneharter/PHP-Daemon/wiki/Forking-Example)
+* [A look at the upcoming Workers feature in 2.0](https://github.com/shaneharter/PHP-Daemon/wiki/Workers )
