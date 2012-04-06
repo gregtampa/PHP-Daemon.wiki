@@ -1,3 +1,6 @@
+# Forking Example
+## Versions: 1.01, 1.1, 2.0
+
 You may want to run certain types of tasks in parallel by spawning a child process. This is quite easy to do. Before examples, though, a word of caution: 
 
 Forking is an advanced feature of the Daemon and there is no built-in mechanisms to manage or clean-up child processes. This library allows us to rapidly create stable daemons in our production systems by abstracting away the complexity, including the primary while() loop. A trade-off is that execute(), in a PHP-Daemon, is blocking. You can set the loop iteration interval to 0.5 (half a second) but if your execute() method take 5 seconds to complete, the next execute() will not be called until that first, 5-second-long call is returned. Doing it any other way makes Daemons that are far more brittle and need to have a lot of code to ensure that these multiple simultaneous instances aren't stepping on each other. 
