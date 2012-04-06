@@ -1,6 +1,6 @@
 # PHP Daemon Implementation Q&A
 
-## NOTE: This applies to v1.0.1
+## Versions: 1.0, 1.0.1
 ## An updated version of this guide for the v1.1.0 version is forthcoming. 
 
 ## What Do I Do First? 
