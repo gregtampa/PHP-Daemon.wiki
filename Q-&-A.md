@@ -1,39 +1,54 @@
 # PHP Daemon Implementation Q&A
-
-## Versions: 1.0, 1.0.1
-## An updated version of this guide for the v1.1.0 version is forthcoming. 
+## Versions: 1.1, 2.0
 
 ## What Do I Do First? 
-The Example daemon in /App uses a config.php file that defines an autoloader and other settings. The only external class dependency that Core_Daemon has is on Core_Memcache. If you include that daemon will be satisfied. The other important file in the /App directory is error_handlers.php. You can use whatever error handling strategy you'd like, as long as you include an error handler, an uncaught exception handler, and a shutdown function. The point here is that errors do happen and this daemon needs to be as solid as possible and when it crashes it needs to do so loudly. 
+The Example daemon in /App uses a config.php file that defines an autoloader and other settings. The other important file in the /App directory is error_handlers.php. You can use whatever error handling strategy you'd like, as long as you include an error handler, an uncaught exception handler, and a shutdown function. The point here is that errors do happen and we want to use all the tools PHP gives us to manage error conditions. 
 
 From there, if you look at the Example daemon you'll get a quick idea of all you need to do to write a daemon. Specifically: 
 
-**In the Constructor:**
+**Set protected/public variables**
 
-1. Set a Loop Interval
-1. Set a Log File name, or create a log_file() method in your class. 
-1. Set a Config File name (and ensure that config file exists)
-1. Add at least one entry to the memcache_servers array. 
-1. Call the parent constructor
+The PHP Simple Daemon way is to set these in your class definition. Your daemon class will not need a `__construct` method. 
 
-**In the Setup method:**
+1. `$loop_interval`
+    How often (in seconds) should your `execute()` method be called. For example, if you want to do something every second, or every 5 seconds, or every 60 seconds. If your `execute()` method takes longer than `$loop_interval` to return, an error will be logged. If you want `execute()` to be called as soon as the previous call finished, you can set `$loop_interval=0`.
 
-1. The base class defines an abstract setup() method so you have to create it. But it can be empty. 
-1. If your daemon uses a DB connection, etc, this is where it goes. 
+1. `$auto_restart_interval`
+    How often (in seconds) should the daemon restart itself? This will only be activated if you run in daemon mode (`-d` at the commandline.)
 
-**In the Execute method: **
+1. `$install_instructions`
+    This is an array of plain-text instructions that will be displayed when you pass `-i` at the command prompt. Gives administrators and other users the information they may need to run your daemon. Optional, but encouraged. 
 
-1. The base class defines an abstract execute() method so you have to create it. 
-1. This is where you begin your application. The actual work of your daemon begins here. In most of our production daemons, we use many classes and libraries, and the execute() method is just a few lines to bootstrap and run them. 
-1. NOTE: If you've developed a daemon before, you know that you begin with a while(true) loop. This is why your application stays running. Only when you break that loop for some reason -- an error, a Kill signal -- does it stop. REMEMBER, an important design feature of this library is that it provides the while() loop. The execute() method is called INSIDE the while loop. If you create your own while(true) loop inside the execute() method you will lose nearly every feature this daemon library offers. 
-1. So remember, you set the loop interval (in seconds). This is the frequency your daemon will run at. Anything you put in the execute() method will be called at that frequency. It also means that your execute() method needs to run within that allotted time. If it takes longer the daemon will log and report it as an error. If you have long-running tasks, you can use the ->fork() method to parallelize them. 
+        protected $install_instructions = array (
+                      'Create /var/log/mydaemon directory with 0755 with write access for the daemon',
+                      'Setup sendmail'
+                      'Update config.ini with production database credentials'
+                  )
+
+**Create a `load_plugins` Method**
+
+* Use this method to setup any plugins. Most often, this will at least be a Lock plugin. You can choose one of the Lock providers in the /Lock directory or write your own that extends the `Core_Lock_Lock` class. They are used to prevent more than one instance of your daemon from running at any given time. 
+
+* You may also want to write your own plugins. It's an easy way to re-use code and it allows you to tie-in to the daemon state events like setup, teardown, etc. 
+
+**Create a `setup` Method**
+
+* The base class defines an abstract setup() method so you have to create it. But it can be empty. 
+* If your daemon uses database connections, listens to message queues, etc, this is where you should set that all up.  
+
+**Create an `execute` Method**
+
+* This is where you begin your application. The actual work of your daemon begins here. In most of our production daemons, we use many classes and libraries, and the execute() method is just a few lines to bootstrap and run them. 
+
+* NOTE: If you've developed a daemon before, you know that you begin with a while(true) event loop. This is why your application stays running. You stop it by interrupting the loop with a kill signal, or a `break` statement. Remember that PHP Simple Daemon implements the event loop for you. Your execute() method is called inside this event loop at whatever frequency you specify using the `$loop_interval` setting. 
+
+* If you set `$loop_interval=0`, your daemon will pause for just a fraction of a second in between `execute()` calls to manage events and defer to the Kernel scheduler. Alternatively, if you do set an interval, be sure to design your `execute()` method to complete in that allotted time. You may need to use parallel processing if you have a longer running task, by using a Worker or passing a callback to the `fork()` method.  
 
 ## How Can I Control the Run Loop? 
 You have several options to control/break the run loop from your application code. 
 
-1. Graceful Shutdown. When a _kill [pid]_ signal is sent to your daemon, it will do a graceful shutdown: It will finish the current iteration of the while() loop, run its destructors, and exit cleanly. There is an exception to it: If you've used the fork() method to create child processes, they may continue to run after the daemon has exited. You can Mimic this signal by calling $this->shutdown(true). 
+* Graceful Shutdown. When a `kill [pid]` signal is sent to your daemon, it will do a graceful shutdown: It will finish the current iteration of the while() loop, run its destructors, run `teardown()` on all loaded plugins, and exit cleanly. Any forked child processes will finish their work and exit. You can also initiate this in your code by calling `$this->shutdown(true)`. 
 
-2. Exception. You can throw an exception from within execute() that will be caught outside the run loop and will trigger a fatal error. 
+* Exception. You can throw an exception from within execute() that will be caught outside the run loop and will trigger a fatal error. In daemon-mode, the system will attempt to recover by restarting the daemon on your behalf. 
 
-3. You can manipulate the loop_frequency. In one production system we wrote the daemon checks an external resource for a new file. This is time intensive. When it detects a new file, it knows that users often work in batches. So it begin checking every few seconds. After a couple minutes that drops down to 5 seconds. Once it's been a couple hours since any activity, it drops 30 seconds. Then eventually down to every 60. You can control the interval however you'd like. 
-
+* You can manipulate the loop frequency. You can change the `$loop_interval` while the daemon is running using the `loop_interval()` method. 
