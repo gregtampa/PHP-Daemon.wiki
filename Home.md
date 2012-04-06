@@ -6,4 +6,4 @@ PHP Simple Daemon
 
 ## Explaining Parallel Processing
 * [Using fork() To Create Background Processes](https://github.com/shaneharter/PHP-Daemon/wiki/Forking-Example)
-* [A look at the upcoming Workers feature in 2.0](https://github.com/shaneharter/PHP-Daemon/wiki/Workers )
+* [A look at the upcoming Workers feature in 2.0](https://github.com/shaneharter/PHP-Daemon/wiki/Named-Workers )
