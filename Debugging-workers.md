@@ -43,6 +43,7 @@ Monitoring and interaction exists to help you spot defects. So what do you do wh
 Before I start the debug console, I arrange 4 terminal windows or panes on my screen, 3 big and 1 small. This isn't required, of course, but it's definitely helpful later on. In one pane I `tail -f` the PHP log file. In another I `tail -f` the current daemon log file. In the small pane I open the `/scripts` directory so I can easily use the scripts, and send whatever `kill -N` signals I want to send to manipulate the daemon. Finally, in the last pane, I start the daemon in debug mode using the `--debugworkers` option. You should not use `-v` verbose mode at the same time. 
 
 The debug console works by inserting break points in several places: 
+
 1. Before a worker process is forked.
 1. At the point where a worker function or method is called. 
 1. At each point where a message is passed to or from a worker process:
