@@ -36,4 +36,65 @@ As you build your applications, and before you realize you even have a defect, y
     Remember, this is a piece of your infrastructure. Investments in scripts that will help you develop and run the daemon in production is time well spent. 
 
 ### The Debug Console
-Monitoring and interaction exists to help you spot defects. So what do you do when you've found one? At first, you start by using normal debugging techniques. Maybe you run it under XDebug. But that only works for the parent process -- not helpful when dealing with workers. And then you start tracing: Adding `$this->log()` and echo statements here and there. Then you run the daemon (like ExampleWorkers) with 2 workers created that each have 3 processes and you break down in tears 
+Monitoring and interaction exists to help you spot defects. So what do you do when you've found one? At first, you start by using normal debugging techniques. Maybe you run it under XDebug. But that only works for the parent process -- not helpful when dealing with workers. And then you start tracing: Adding `$this->log()` and echo statements here and there. Then you run the daemon (like ExampleWorkers) with 2 workers created that each have 3 processes and you break down in tears. Debugging multi-threaded and multi-process applications is notoriously difficult. To make the task easier PHPSD ships with an integrated debug console. 
+
+#### The Console, and How to Start It
+
+Before I start the debug console, I arrange 4 terminal windows or panes on my screen, 3 big and 1 small. This isn't required, of course, but it's definitely helpful later on. In one pane I `tail -f` the PHP log file. In another I `tail -f` the current daemon log file. In the small pane I open the `/scripts` directory so I can easily use the scripts, and send whatever `kill -N` signals I want to send to manipulate the daemon. Finally, in the last pane, I start the daemon in debug mode using the `--debugworkers` option. You should not use `-v` verbose mode at the same time. 
+
+The debug console works by inserting break points in several places: 
+1. Before a worker process is forked.
+1. At the point where a worker function or method is called. 
+1. At each point where a message is passed to or from a worker process:
+    * When a message is sent from the daemon to a worker to call a method in the worker
+    * When a message is sent from the worker back to the daemon that it has begun running the call.
+    * When a message is sent from the worker back to the daemon that the call is complete.
+1. After the receiving process decodes each of those messages. 
+
+At each break point a prompt is displayed, this prompt was displayed when the ExampleWorkers daemon called the `PrimeNumbers::sieve()` method.
+
+`[PrimeNumbers 5027 D] [2] Call to PrimeNumbers->sieve() >`
+
+This prompt can be read as: 
+* A breakpoint in the PrimeNumbers worker.
+* In the 5027 PID
+* In the Daemon process (`W` is used to denote a breakpoint in a worker process)
+* The call ID is `[2]`. Note: Call IDs will be reused after some time. Also note that "2" is actually the first call.
+* The description of the breakpoint is a `Call to PrimeNumbers->sieve()`
+
+Many commands are available at the prompt. When you enter `help` they will be displayed. 
+
+**Informative Options**
+* `help` Show the help
+* `types` Show a table that will help you decipher what Message types and Call Status types mean.
+* `status` Show information about the current process. 
+
+**Breakpoint Flow Control Options**
+* `y`  Continue to the next breakpoint
+* `n`  Interrupt at this breakpoint (Will raise an exception). 
+
+**Information and Introspection Options**
+* `show N` You can use the Call ID (`2`) from the prompt to display any shared memory that exists for this call. In most cases this will be empty, as shared memory is copied into the local process as soon as possible. But it will let you see the `call` object that's passed between the Daemon and the Workers. 
+* `show local N` This will show you the `call` object in the process memory.
+* `trace` This will display a current stack trace 
+* `show args` This will display any args sent to the current method. This is used to see internal worker state, to see the args sent to a worker call, use the `show local N` command. 
+
+**Debugging Options**
+* `indent Y|N` When indent is turned-on (default) it will group related debug messages in columns so you can easily read them.
+* `end` This will turn-off the debugger but keep the daemon running. 
+
+**Daemon Manipulation**
+* `signal N`  Will send the `N` signal to the daemon process
+* `eval [code]` Will eval whatever code you pass-in in the current scope. 
+* `call [method]` Will call a worker method. Only available if the current worker is an Object (like `PrimeNumbers` in the ExampleWorkers daemon).
+* `cleanipc` This will clear any pending messages and remove any call objects in shared memory. This will require confirmation. It should not be used on a production server because it could clear resources used by other applications.
+* `shutdown` Initiate a graceful shutdown of the daemon (it will shut down at the end of the current iteration of the event loop)
+* `kill` Kill all running PHP processes - Useful if there's runaway forking or some other error condition and you need to stop it. (The same as the killemall script in the /scripts directory)
+
+
+#### Using the Console
+It's important to understand that the console itself is not running in its own process. You can only issue commands when your daemon is at a breakpoint. 
+
+I use the small terminal window to send signals to the daemon that call various worker methods. You can see an example of this in the ExampleWorkers daemon. 
+
+You *can* repeat the last command you sent by pressing the "up" arrow and submitting. It will display the ASCII "up" character, not the last command you types, but the daemon interprets that correctly. 
