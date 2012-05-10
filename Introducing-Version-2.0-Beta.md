@@ -2,6 +2,11 @@
 
 *This was copied from the front page so we can have a place to keep beta users informed as we finish development and testing and prepare for the v2.0 release*
 
+#### Version 2.0 Update [5/10/2012]
+* Pushes are slightly less frequent now as remaining bugs and issues are more complex. 
+* A USABLE version has been pushed today. You should be able to use this to develop daemons with little to no issues. Future pushes will retain stability. 
+* At this moment there are no known, unfixed bugs. Testing is continuous though and I'm sure that will change. 
+
 #### Version 2.0 Update [5/3/2012]
 * Improvements and bug fixes are being pushed to the `named-workers` 2.0 branch nearly every day.
 * While the library is not yet production quality we're putting a lot of time into this and it should be tagged and released in the coming days. 
