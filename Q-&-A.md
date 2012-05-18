@@ -44,8 +44,8 @@ The PHP Simple Daemon way is to set these in your class definition. Your daemon 
 
 * If you set `$loop_interval=0`, your daemon will pause for just a fraction of a second in between `execute()` calls to manage events and defer to the Kernel scheduler. Alternatively, if you do set an interval, be sure to design your `execute()` method to complete in that allotted time. You may need to use parallel processing if you have a longer running task, by using a Worker or passing a callback to the `fork()` method.  
 
-## How Can I Control the Run Loop? 
-You have several options to control/break the run loop from your application code. 
+## How Can I Control the Event Loop? 
+You have several options to control/break the event loop from your application code. 
 
 * Graceful Shutdown. When a `kill [pid]` signal is sent to your daemon, it will do a graceful shutdown: It will finish the current iteration of the while() loop, run its destructors, run `teardown()` on all loaded plugins, and exit cleanly. Any forked child processes will finish their work and exit. You can also initiate this in your code by calling `$this->shutdown(true)`. 
 
