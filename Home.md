@@ -8,6 +8,7 @@ PHP Simple Daemon
 * [Signal Handlers](https://github.com/shaneharter/PHP-Daemon/wiki/Creating-Custom-Signal-Handlers)
 * [Logging](https://github.com/shaneharter/PHP-Daemon/wiki/Logging)
 * [Callbacks](https://github.com/shaneharter/PHP-Daemon/wiki/Using-Callbacks-And-Custom-Events)
+* [Debugging Tools](https://github.com/shaneharter/PHP-Daemon/wiki/Debug-Tools)
 
 ## Explaining Parallel Processing
 * [Using fork() To Create Background Processes](https://github.com/shaneharter/PHP-Daemon/wiki/Forking-Example)
