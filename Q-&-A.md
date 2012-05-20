@@ -11,10 +11,13 @@ From there, if you look at the Example daemon you'll get a quick idea of all you
 The PHP Simple Daemon way is to set these in your class definition. Your daemon class will not need a `__construct` method. 
 
 1. `$loop_interval`
+
+    *If you're building a server or using a blocking api in your event loop like socket_listen or LibEvent, you should omit this.*
+
     How often (in seconds) should your `execute()` method be called. For example, if you want to do something every second, or every 5 seconds, or every 60 seconds. If your `execute()` method takes longer than `$loop_interval` to return, an error will be logged. If you want `execute()` to be called as soon as the previous call finished, you can set `$loop_interval=0`.
 
 1. `$auto_restart_interval`
-    How often (in seconds) should the daemon restart itself? This will only be activated if you run in daemon mode (`-d` at the commandline.)
+    How often (in seconds) should the daemon restart itself? This will only be activated if you run in daemon mode (`-d` at the commandline.) If you omit, the daemon will restart every 24 hours. 
 
 1. `$install_instructions`
     This is an array of plain-text instructions that will be displayed when you pass `-i` at the command prompt. Gives administrators and other users the information they may need to run your daemon. Optional, but encouraged. 
@@ -31,6 +34,10 @@ The PHP Simple Daemon way is to set these in your class definition. Your daemon 
 
 * You may also want to write your own plugins. It's an easy way to re-use code and it allows you to tie-in to the daemon state events like setup, teardown, etc. 
 
+**Create a `load_workers` Method**
+
+* Use this method to setup any workers. See related documentation for the Workers API.
+
 **Create a `setup` Method**
 
 * The base class defines an abstract setup() method so you have to create it. But it can be empty. 
@@ -42,7 +49,9 @@ The PHP Simple Daemon way is to set these in your class definition. Your daemon 
 
 * NOTE: If you've developed a daemon before, you know that you begin with a while(true) event loop. This is why your application stays running. You stop it by interrupting the loop with a kill signal, or a `break` statement. Remember that PHP Simple Daemon implements the event loop for you. Your execute() method is called inside this event loop at whatever frequency you specify using the `$loop_interval` setting. 
 
-* If you set `$loop_interval=0`, your daemon will pause for just a fraction of a second in between `execute()` calls to manage events and defer to the Kernel scheduler. Alternatively, if you do set an interval, be sure to design your `execute()` method to complete in that allotted time. You may need to use parallel processing if you have a longer running task, by using a Worker or passing a callback to the `fork()` method.  
+* If you set `$loop_interval=0` or omit it altogether, your daemon will pause for just a fraction of a second in between `execute()` calls to manage events and defer to the Kernel scheduler. Alternatively, if you do set an interval, be sure to design your `execute()` method to complete in that allotted time. You may need to use parallel processing if you have a longer running task, by using a Worker or passing a callback to the `fork()` method.  
+
+* Alternatively, you could keep your `execute()` method empty to satisfy the Abstract base class, and instead using the ON_RUN event to hook your application code into the event loop. 
 
 ## How Can I Control the Event Loop? 
 You have several options to control/break the event loop from your application code. 
