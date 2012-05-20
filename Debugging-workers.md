@@ -38,9 +38,15 @@ As you build your applications, and before you realize you even have a defect, y
 ### The Debug Console
 Monitoring and interaction exists to help you spot defects. So what do you do when you've found one? At first, you start by using normal debugging techniques. Maybe you run it under XDebug. But that only works for the parent process -- not helpful when dealing with workers. And then you start tracing: Adding `$this->log()` and echo statements here and there. Then you run the daemon (like ExampleWorkers) with 2 workers created that each have 3 processes and you break down in tears. Debugging multi-threaded and multi-process applications is notoriously difficult. To make the task easier PHPSD ships with an integrated debug console. 
 
-#### The Console, and How to Start It
+#### Setting Up Your Environment
 
-Before I start the debug console, I arrange 4 terminal windows or panes on my screen, 3 big and 1 small. This isn't required, of course, but it's definitely helpful later on. In one pane I `tail -f` the PHP log file. In another I `tail -f` the current daemon log file. In the small pane I open the `/scripts` directory so I can easily use the scripts, and send whatever `kill -N` signals I want to send to manipulate the daemon. Finally, in the last pane, I start the daemon in debug mode using the `--debugworkers` option. You should not use `-v` verbose mode at the same time. 
+Before I start the debug console, I arrange 5 terminal windows or panes on my screen. You can see my preferred setup in the attached image but you should find the combination of tools and visual arrangement that makes you most productive. 
+
+![Debug Windows](https://www.evernote.com/shard/s87/sh/1ddba6aa-0abf-4114-bfda-daaf95fcf871/3cf1afb404872d7fa2f6927bbf643e96/res/5b621b7a-ee18-4611-ac90-d9a75a29dd6a/3._sharter%40bermuda___media_shared_projects_PHP-Daemon_scripts_%28ssh%29-20120520-141411.jpg.jpg)
+
+You can read more about the signal console and shm console in the [Debug Tools](https://github.com/shaneharter/PHP-Daemon/wiki/Debug-Tools) documentation. 
+
+#### The Debug Console
 
 The debug console works by inserting break points in several places: 
 
@@ -83,6 +89,8 @@ Many commands are available at the prompt. When you enter `help` they will be di
 **Debugging Options**
 * `indent Y|N` When indent is turned-on (default) it will group related debug messages in columns so you can easily read them.
 * `end` This will turn-off the debugger but keep the daemon running. 
+* `skip` This will turn-off the break-point you're currently at for the duration of the debugging session. 
+* `skipfor N` This will turn-off **ALL** break-points for *N* seconds as you specify. I find this very useful to run the daemon normally for several minutes and then enter a debugging session. 
 
 **Daemon Manipulation**
 * `signal N`  Will send the `N` signal to the daemon process
@@ -90,12 +98,16 @@ Many commands are available at the prompt. When you enter `help` they will be di
 * `call [method]` Will call a worker method. Only available if the current worker is an Object (like `PrimeNumbers` in the ExampleWorkers daemon).
 * `cleanipc` This will clear any pending messages and remove any call objects in shared memory. This will require confirmation. It should not be used on a production server because it could clear resources used by other applications.
 * `shutdown` Initiate a graceful shutdown of the daemon (it will shut down at the end of the current iteration of the event loop)
-* `kill` Kill all running PHP processes - Useful if there's runaway forking or some other error condition and you need to stop it. (The same as the killemall script in the /scripts directory)
+* `kill` Kill all running daemon processes - Useful if there's runaway forking or some other error condition and you need to stop it.
 
 
 #### Using the Console
 It's important to understand that the console itself is not running in its own process. You can only issue commands when your daemon is at a breakpoint. 
 
-I use the small terminal window to send signals to the daemon that call various worker methods. You can see an example of this in the ExampleWorkers daemon. 
+In this way it's useful to add a simple signal handler to your daemon, and use the signal console as a way to manipulate your daemon when it's not at a breakpoint. 
 
-You *can* repeat the last command you sent by pressing the "up" arrow and submitting. It will display the ASCII "up" character, not the last command you types, but the daemon interprets that correctly. 
+You *can* repeat the last command you sent by pressing the "up" arrow and submitting. It will display the ASCII "up" character, not the last command you types, but the daemon interprets that correctly. You can only use this to replay the last command, though: A command history is not kept the way you're familiar with at a bash prompt. 
+
+
+
+
