@@ -13,6 +13,11 @@ It's important to understand what happens when your Daemon is started. It will l
     * In most cases, you will want to implement a Lock plugin. You can chose among the lock providers available in the /Lock directory or write your own extending the `Core_Lock` base class. This ensures only 1 instance of your daemon will be running at a time. 
     * From this point on, plugins will always have their `teardown()` method called as the daemon shuts down.  
 
+1. **`load_workers()`**
+  * Similar procedurally to `load_plugins`.
+  * If you implemented this, it will be called next. Workers will be created. 
+  * Worker lifecycle -- including `teardown()` will be handled implicitly. 
+
 1. **`check_environment()`**
     * This method ensures your system has the capability to run the Daemon. It is called as early as possible in the startup process. 
     * It will check things like PHP version, the PCNTL extension, etc. 
