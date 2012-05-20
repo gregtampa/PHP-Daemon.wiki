@@ -1,19 +1,19 @@
 # Debug Tools 
-## Version 2.0
+### Version 2.0
 
-### Integrated Debug Console
+## Integrated Debug Console
 The Workers API includes an integrated debug console. This is tremendously useful to debug multi-process communication between your Daemon application and worker processes. You can read more about it in the [Debugging Workers](https://github.com/shaneharter/PHP-Daemon/wiki/Debugging-workers) guide. 
 
   However, it's designed to debug *workers*. If your application is single-process or just doesn't use the Workers API, the console app will not be available. Other debug tools in the `./scripts` directory, however, are. 
 
-### Shared Behaviors
+## Shared Behaviors
 
 * Both the SHM and Signal consoles have a basic integrated `help` command to display currently applicable help options. Use it if you're lost. 
 * Both have an `exit` command.
 * You cannot use the up-arrow to repeat the last command the way you can in Bash or in the integrated debug console. 
 * You can however use abbreviated commands: For help, for example, you can type just `h` or `he` or `hel`, etc, etc. If two commands share the same prefix and are ambiguous a list of possible matches will be displayed. 
 
-### The Signal Console
+## The Signal Console
 
 Out of the box, your application will respond to several POSIX signals to handle things like graceful restarts and dumping runtime data to the log. You can extend that by easily creating a [custom signal handler](https://github.com/shaneharter/PHP-Daemon/wiki/Creating-Custom-Signal-Handlers). It's useful in debugging to create signal handlers that can mimic runtime tasks: call a certain function, emulate some input, etc. 
 
@@ -45,7 +45,7 @@ From a `sig>` prompt you can send any valid signal to the attached process simpl
 
 The console will watch the attached process and if it dies, the `sig>` prompt will be released and you'll go back to a `pid>` prompt. 
 
-### The SHM Console
+## The SHM Console
 
 If you're using the PHP SHM api to access shared memory in your operating system (and if you're using the Workers API you are), it's often important during debugging to inspect the contents of the memory block. Since PHP isn't shipped with a truly blissful REPL like Python, Ruby, etc, this can be rather tedious. The SHM console will make that a lot easier. 
 
