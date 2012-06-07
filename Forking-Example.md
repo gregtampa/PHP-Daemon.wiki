@@ -20,7 +20,7 @@ Note, though, that to use $this in a forked closure, in PHP 5.3, you cannot pass
         $ftp->cd('/summary_data/' . date('Ymd'));
         $ftp->put(BASE_PATH . '/../summary.dat');
         $ftp->close();
-        @unlink(BASE_PATH . '/../symmary.dat');
+        @unlink(BASE_PATH . '/../summary.dat');
     });
 
 
