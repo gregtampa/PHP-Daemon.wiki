@@ -5,7 +5,7 @@
 
 * All workers used in your application should be created in the `setup_workers()` method. 
 * By convention, the alias you give a worker should begin with an Upper-Case letter. 
-* You should always specify a plausible timeout value. See the [How Workers Work](wiki/How-Workers-Work) guide for in-depth technical reasoning behind this. 
+* You should always specify a plausible timeout value. See the [How Workers Work](How-Workers-Work) guide for in-depth technical reasoning behind this. 
 * You should take time to estimate the size of arguments passed-to and return arguments passed-from your workers. Add both of these together and multiply by 20 to determine how much memory you should allocate to the worker using its `malloc()` method. If you've under-allocated memory you will almost certainly experience reduced stability in your application. If the system thinks you've under-allocated it will write a warning to you application log. 
 
 ### Methods 
@@ -63,7 +63,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
 
 * `malloc($bytes)`
 
-  Set a memory allocation (in bytes). See the notes above or, for more in-depth technical details, the [How Workers Work](wiki/How-Workers-Work) guide. 
+  Set a memory allocation (in bytes). See the notes above or, for more in-depth technical details, the [How Workers Work](How-Workers-Work) guide. 
 
   ```
     /**
@@ -108,7 +108,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
 
 * `status($call_id)`
 
-   When you call a worker method, a `$call_id` is returned. If you have a need in your application, you can pass the id to the `status()` method to determine the current state. The status will be returned as an integer. You can see the statuses in the "The Call Struct" section of the [How Workers Work](wiki/How-Workers-Work) guide. 
+   When you call a worker method, a `$call_id` is returned. If you have a need in your application, you can pass the id to the `status()` method to determine the current state. The status will be returned as an integer. You can see the statuses in the "The Call Struct" section of the [How Workers Work](How-Workers-Work) guide. 
 
    ```
    /**
