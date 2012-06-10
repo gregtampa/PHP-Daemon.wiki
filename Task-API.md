@@ -1,4 +1,4 @@
-# Background Tasks
+# Task API
 ## Versions: 2.0
 
 The Tasks API in v2.0 makes it trivially easy to create ad-hoc background processes in your application. 
@@ -100,7 +100,7 @@ It's also a very common use-case to pass a method on the daemon class itself as 
 
             // Each row in $this->processed_events contains array of event_id, event_type, input_json, output_json, ip
             // Since we are calling a method on this same object, we don't need to pass the data as an argument. 
-            if ($this->fork($callback, array(), true)) {
+            if ($this->task($callback)) {
 
                 // If fork() returns true, it means that the process was forked successfully. We have no idea if
                 // the save_state() method was successful, but we know that it was, at the very least, called. 
