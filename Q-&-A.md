@@ -28,30 +28,30 @@ The PHP Simple Daemon way is to set these in your class definition. Your daemon 
                       'Update config.ini with production database credentials'
                   )
 
-**Create a `load_plugins` Method**
+**Create a `setup_plugins` Method**
 
 * Use this method to setup any plugins. Most often, this will at least be a Lock plugin. You can choose one of the Lock providers in the /Lock directory or write your own that extends the `Core_Lock_Lock` class. They are used to prevent more than one instance of your daemon from running at any given time. 
 
 * You may also want to write your own plugins. It's an easy way to re-use code and it allows you to tie-in to the daemon state events like setup, teardown, etc. 
 
-**Create a `load_workers` Method**
+**Create a `setup_workers` Method**
 
-* Use this method to setup any workers. See related documentation for the Workers API.
+* Use this method to setup any workers. See related documentation for the (Worker API)[Worker-API].
 
 **Create a `setup` Method**
 
-* The base class defines an abstract setup() method so you have to create it. But it can be empty. 
-* If your daemon uses database connections, listens to message queues, etc, this is where you should set that all up.  
+* The base class defines an abstract `setup()` method so you have to create it. But it can be empty. 
+* If your application uses database connections, listens to message queues, etc, this is where you should set that all up.  
 
 **Create an `execute` Method**
 
-* This is where you begin your application. The actual work of your daemon begins here. In most of our production daemons, we use many classes and libraries, and the execute() method is just a few lines to bootstrap and run them. 
+* The actual work of your application begins here. In most of our production daemons, we use many classes and libraries, and the execute() method is just a few lines to bootstrap and run them. 
 
 * NOTE: If you've developed a daemon before, you know that you begin with a while(true) event loop. This is why your application stays running. You stop it by interrupting the loop with a kill signal, or a `break` statement. Remember that PHP Simple Daemon implements the event loop for you. Your execute() method is called inside this event loop at whatever frequency you specify using the `$loop_interval` setting. 
 
 * If you set `$loop_interval=0` or omit it altogether, your daemon will pause for just a fraction of a second in between `execute()` calls to manage events and defer to the Kernel scheduler. Alternatively, if you do set an interval, be sure to design your `execute()` method to complete in that allotted time. You may need to use parallel processing if you have a longer running task, by using a Worker or passing a callback to the `fork()` method.  
 
-* Alternatively, you could keep your `execute()` method empty to satisfy the Abstract base class, and instead using the ON_RUN event to hook your application code into the event loop. 
+* Alternatively, you could keep your `execute()` method empty to satisfy the Abstract base class, and instead using the ON_PREEXECUTE or ON_POSTEXECUTE events to hook your application code into the event loop. 
 
 ## How Can I Control the Event Loop? 
 You have several options to control/break the event loop from your application code. 
