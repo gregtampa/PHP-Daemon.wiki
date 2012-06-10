@@ -1,5 +1,5 @@
-# How Workers Work: The Worker API
-## Version 2.0
+# The Worker API - How Workers Work
+**Version 2.0**
 
 ## From 30,000 feet - An outline
 
