@@ -81,7 +81,7 @@ The hand-off of work is complete when the worker process reads the message off t
 
 ###Background Worker Processes
 
-The background worker processes themselves are little daemon applications. They are forked by the Mediator using the underlying Core_Daemon Task API. The Mediator, which implements the Core_ITask interface, passes itself to the `task()` method. If you're familiar with the [Task API](https://github.com/shaneharter/PHP-Daemon/wiki/Forking-Example) you'll know that after forking into this new background process, the `Core_Worker_Mediator::setup()` method will be called, then the `start()` method. 
+The background worker processes themselves are little daemon applications. They are forked by the Mediator using the underlying Core_Daemon Task API. The Mediator, which implements the Core_ITask interface, passes itself to the `task()` method. If you're familiar with the [Task API](wiki/Task-API) you'll know that after forking into this new background process, the `Core_Worker_Mediator::setup()` method will be called, then the `start()` method. 
 
 The `Core_Worker_Mediator::start()` method enters its own event loop, and blocks waiting for a Call message to be passed from the Mediator. When a message is received it processes it, including sending messages back to the Mediator when appropriate, and then blocks again waiting for the next Call message. 
 
