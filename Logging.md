@@ -1,5 +1,5 @@
 # Logging
-## Versions 1.0, 1.1, 2.0
+**Versions 1.0, 1.1, 2.0**
 
 ### Logging: What and Why
 The value of logging in a headless, long-running application is obvious. In our experience, they serve as error log, debugging tool and audit trail. 
@@ -9,19 +9,19 @@ We've built prototype branches that integrate Log4php and Zend Framework log int
 
 ### Deconstructing the `log()` method 
 
-`public function log($message, $is_error = false, $label = '')`
+`public function log($message, $label = '')`
 
 The `Core_Daemon::log()` method has a simple job and a simple (if slightly obtuse) implementation: Accept a string and print a formatted log entry. 
 
-The second, `$is_error` parameter, is only used to dispatch an ON_ERROR message. There's nothing listening to that event at the library level, it exists entirely to give you the option of integrating error codes / error handlers for catchable application errors. 
-
-The final parameter is used by Workers and Plugins to identify the source of the message to make the combined log file easier to comprehend. 
+The `$label` parameter is used by Workers and Plugins to identify the source of the message to make the combined log file easier to comprehend. You can supply your own labels for the same purpose when logging from different parts of your application. Labels will be truncated at 12 chars. 
 
 ### Logging Messages in your Application
 
 The first time the `log()` method is called, it calls the `log_file()` (abstract) method and opens a resource handle to the file. The return value from the `log_file()` method is not validated and anything PHP will accept in an `fopen()` call is acceptable output. You can see examples of a simple log rotator implemented in the `ExampleWorkers` daemon. 
 
-If the application cannot write to the log file specified for any reason, or if you pass the `-v` Verbose Mode flag at the command line, the daemon will also write the log messages to stdout. In daemon mode this is often useful but during development it avoids the 2 second delay you see when you `tail -f` a log file. 
+When you're running your application inside your shell (not using the `-d` param to daemonize it), all log messages will be echoed to stdout as well as being written to any log file you've specified. 
+
+If the application cannot write to your log file for any reason, an E_USER_WARNING will be raised. 
 
 **Multiple Processes**
 
@@ -29,7 +29,7 @@ If you're using Workers or forked tasks in your application, all processes will 
 
 **Logging From your Workers**
 
-You can read more about this in the [Worker API Implementation Guide](https://github.com/shaneharter/PHP-Daemon/wiki/implementing-workers). 
+You can read more about this in the [Worker API](worker-api) Documentation. 
 
 **Line Breaks**
 
@@ -66,11 +66,11 @@ The `Core_Daemon::fatal_error()` method does exactly what it says it does -- but
 
 ### Gotchas
 
-1. Remember that your `log_file()` method is called once, the first time a message is logged. If you're trying to rotate messages very strictly by date or time you will experience issues with that. For example, the ExampleWorkers daemon uses `date('Ymd')` in the `log_file()` method to rotate logs daily. If the daemon is started at 05:00:00 on May 15, and is set to auto-restart every day, messages logged from 00:00:00-04:59:59 on May 16th will be written, cached file handle, to the 20120515 log file. 
+1. If you are using your `log_file()` method to rotate logs by date or time, note that the library will cache the result of your `log_file()` method for at least 5 minutes. If you wanted to be able to rotate logs more frequently than that for some reason, you'll have to implement a custom version of the `log()` method in your application. 
 
 1. If you use the error handlers distributed with the library, note that your application will be writing messages and runtime errors thru this `log()` method while PHP errors are written to whatever log file you've specified in the php.ini `error_log` setting. 
 
-1. If you are using the Worker debug console (`--debugworkers` option), it will disable verbose mode to prevent interference. 
+1. If you are using the Worker debug console (`--debugworkers` option), it will not write any logging output to stdout to prevent interference with your debugging session. 
 
 ### Sample Logfile Output 
 
