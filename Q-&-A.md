@@ -1,5 +1,5 @@
 # PHP Daemon Implementation Q&A
-## Versions: 1.1, 2.0
+**Versions: 1.1, 2.0**
 
 ## What Do I Do First? 
 The Example daemon in /App uses a config.php file that defines an autoloader and other settings. The other important file in the /App directory is error_handlers.php. You can use whatever error handling strategy you'd like, as long as you include an error handler, an uncaught exception handler, and a shutdown function. The point here is that errors do happen and we want to use all the tools PHP gives us to manage error conditions. 
