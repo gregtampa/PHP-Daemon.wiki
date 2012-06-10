@@ -1,5 +1,5 @@
 # Creating and Using Plugins
-## Version 2.0
+**Version 2.0**
 
 ### Plugins: What and Why
 PHP Simple Daemon support for very lightweight plugins was introduced in v1.1 and changes were made in v2.0 to standardize interface names (the name of the interface changed but the contract didn't) and instantiation. 
