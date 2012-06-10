@@ -1,5 +1,5 @@
 # Creating Custom Signal Handlers
-## Version 2.0
+**Version 2.0**
 
 ### Signal Handlers: What & Why
 The POSIX standard in operating systems like Linux, OSX and BSD provides a basic way to communicate with a running process by sending it a simple message, or interrupt. If you've ever used `CTRL+C` in a command prompt or used `kill -9` to force-quit a process, you've sent a signal. 
@@ -11,7 +11,7 @@ In PHP you cannot capture the `-9` signal: It will kill your script instantly. T
 * You could use signals in development to mimic various random or occasional events that will happen in production (you can see the use of signals in the `ExampleWorkers` daemon for a taste of that). 
 
 ### Creating Signal Handlers
-To create your own signal handler, you should add a callback to the `ON_SIGNAL` event within your daemon's `setup()` method. [Read more about adding callbacks.](https://github.com/shaneharter/PHP-Daemon/wiki/Using-Callbacks-And-Custom-Events)
+To create your own signal handler, you should add a callback to the `ON_SIGNAL` event within your daemon's `setup()` method. [Read more about adding callbacks.](Using-Callbacks-And-Custom-Events)
 
 If you have simple needs, it might be easiest to just pass a closure to the `on()` method, like we've done in this example from the `ExampleWorkers` daemon: 
 
