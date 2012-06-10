@@ -1,5 +1,5 @@
 # Daemon Startup Order Explained
-## Versions: 2.0
+**Versions: 2.0**
 
 It's important to understand what happens when your Daemon is started. It will let you put your own setup code in the appropriate places. 
 
