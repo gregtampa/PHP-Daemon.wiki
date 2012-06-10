@@ -1,5 +1,5 @@
 # Task API
-## Versions: 2.0
+**Versions: 2.0**
 
 The Tasks API in v2.0 makes it trivially easy to create ad-hoc background processes in your application. 
 
