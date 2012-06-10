@@ -11,7 +11,7 @@ PHP Simple Daemon
 * [Debugging Tools](wiki/Debug-Tools)
 
 ## Parallel Processing
-* [The Task API](wiki/Forking-Example)
+* [The Task API](wiki/Task-API)
 * [The Worker API](wiki/Named-Workers)
 * [The Worker API - How Named Workers Work](wiki/Named-Workers-Spec)
 * [The Worker API - Debugging Workers](wiki/Debugging-workers)
