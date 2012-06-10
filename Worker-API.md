@@ -25,7 +25,7 @@ In this example from `Examples/LongPoll` a worker with the alias `API` is being 
 
 All objects created by the `worker()` method (`$this->Api` in this case) are instances of `Core_Worker_Mediator`. The Mediator class exposes a small set of functionality to your application: 
 
-* `workers($count)`
+* **`workers($count)`**
 
   ```
   /**
@@ -33,7 +33,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      * the minimum number of workers necessary. Too few workers will result in high latency situations and bigger risk
      * that if your application needs to be restarted you'll lose buffered calls.
      *
-     * In `lazy` forking strategy, the processes are forked one-by-one, as needed. This is avoided when your loop_interval
+     * In lazy forking strategy, the processes are forked one-by-one, as needed. This is avoided when your loop_interval
      * is very short (we don't want to be forking processes if you need to loop every half second, for example) but it's
      * the most ideal setting. Read more about the forking strategy for more information.
      *
@@ -42,9 +42,9 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      * @param int $workers
      * @throws Exception
      */
-   ```
+  ```
 
-* `timeout($seconds)` 
+* **`timeout($seconds)`** 
 
   As mentioned above, it's very important to set a realistic timeout. Time-outs are part of the Worker API message processing guarantee. In one sentence: If your worker dies with a fatal error, the only way your application will know about it is when the timeout is reached for that call. The Worker API will then be able to pass the failed call to your `onTimeout` callback giving you the option to retry. Further, setting an irrationally high timeout value could leave the workers frozen with messages piling up, never being called. 
 
@@ -61,7 +61,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      */
   ```
 
-* `malloc($bytes)`
+* **`malloc($bytes)`**
 
   Set a memory allocation (in bytes). See the notes above or, for more in-depth technical details, the [How Workers Work](How-Workers-Work) guide. 
 
@@ -88,7 +88,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      */
   ```
 
-* `is_idle()`
+* **`is_idle()`**
 
   If the method returns `true` you'll know that you can call a worker method and it will be processed immediately and not be buffered. You can also use this to create a system where the worker is always running in the background -- as soon as it returns you can call it again. You can see an example of this in the `Examples/LongPoll` application. 
 
@@ -106,7 +106,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      */
   ```
 
-* `status($call_id)`
+* **`status($call_id)`**
 
    When you call a worker method, a `$call_id` is returned. If you have a need in your application, you can pass the id to the `status()` method to determine the current state. The status will be returned as an integer. You can see the statuses in the "The Call Struct" section of the [How Workers Work](How-Workers-Work) guide. 
 
@@ -122,11 +122,11 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      */
    ```
 
-* `retry($call_struct)`
+* **`retry($call_struct)`**
 
    The only time a serialized call struct itself is passed to your code is in your `onTimeout` and `onReturn` callbacks. In any event, if you happen to have a `$call_struct` laying around, you can retry it by passing it to this method. Doing so will increment the `retries` property and wipe-out any state that was accumulated the previous time around. 
 
-   ```
+  ```
    /**
      * Re-run a previous call by passing in the call's struct.
      * Note: When calls are re-run a retry=1 property is added, and that is incremented for each re-call. You should check
@@ -141,7 +141,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      */
   ```
 
- * `onReturn($callable)` and `onTimeout($callable)`
+* **`onReturn($callable)`** and **`onTimeout($callable)`**
 
     Like an Ajax request, your daemon will be notified when a worker call returns or times-out. This is done by calling the onReturn and onTimeout callbacks, respectively. Like the worker itself, you can pass any Closure or Callback to the `onReturn()` and `onTimeout()` methods. When your callbacks are called, they are passed two arguments: A `stdClass` Call Struct and a logging closure that you can use to easily write to your application log from within your callback. 
 
@@ -216,7 +216,7 @@ While you can also use a Callback on any other object or function, this is a com
 
 When you use a `Core_IWorker` object, a reference to the mediator object will be set as `$this->mediator`. This gives you access to several methods in the mediator that are designed to be used by worker objects, as well as a way to access the application object. 
 
-* `log()`
+* **`log()`**
   
   ```
     /**
@@ -229,7 +229,7 @@ When you use a `Core_IWorker` object, a reference to the mediator object will be
      */
   ```
 
-* `error()`
+* **`error()`**
   
   ```
     /**
@@ -242,7 +242,7 @@ When you use a `Core_IWorker` object, a reference to the mediator object will be
      */
   ```
 
-* `fatal_error()`
+* **`fatal_error()`**
   
   ```
     /**
@@ -255,7 +255,7 @@ When you use a `Core_IWorker` object, a reference to the mediator object will be
      */  
   ```
 
-* `daemon()`
+* **`daemon()`**
   
   ```
     /**
