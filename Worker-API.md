@@ -1,5 +1,5 @@
 # The Worker API
-## Versions: 2.0
+**Versions: 2.0**
 
 ## Creating and Calling Workers
 
