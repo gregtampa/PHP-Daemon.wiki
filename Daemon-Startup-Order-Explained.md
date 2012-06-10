@@ -44,6 +44,7 @@ The Daemon object it returns, though, is not controlling execution yet. To begin
     * Calling this method will start the `while(true)` event loop.
     * Start the Daemon's internal clock.
     * Trigger auto-restarts when appropriate
-    * Fire the `ON_RUN` event. 
+    * Fire the `ON_PREEXECUTE` event. 
     * Finally, it will call your `execute()` method.
+    * Fire the `ON_POSTEXECUTE` event.
     * All of these steps will continue in the `while()` loop until your daemon receives a shutdown signal. 
