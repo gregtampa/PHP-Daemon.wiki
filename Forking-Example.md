@@ -1,35 +1,60 @@
-# Forking Example
-## Versions: 1.1, 2.0
+# Background Tasks
+## Versions: 2.0
 
-You may want to run certain types of tasks in parallel by spawning a child process. This is quite easy to do. Before examples, though, a word of caution: 
+The Tasks API in v2.0 makes it trivially easy to create ad-hoc background processes in your application. 
 
-Forking is an advanced feature of the Daemon and there is no built-in mechanisms to manage or clean-up child processes. This library allows us to rapidly create stable daemons in our production systems by abstracting away the complexity, including the primary while() loop. A trade-off is that execute(), in a PHP-Daemon, is blocking. You can set the loop iteration interval to 0.5 (half a second) but if your execute() method take 5 seconds to complete, the next execute() will not be called until that first, 5-second-long call is returned. Doing it any other way makes Daemons that are far more brittle and need to have a lot of code to ensure that these multiple simultaneous instances aren't stepping on each other. 
+## The `Core_Daemon::task()` Method
 
-**By forking, you are venturing into that dangerous territory. Do so at your own risk. Remember that you're building an infrastructure piece and stability is crucial.**
+You can run code in a background process with literally a single line of code: A call to the `Core_Daemon::task()` method. Its first argument is the Callable or object you want to run in the parallel process. And when you use a callable, any additional arguments passed to `task()` are passed to the method call when it is invoked in the background process. 
 
-## Forking example using a closure
+### Passing a `Callable`
+In PHP, a Callable can take three primary forms: 
+1. A string "callback" containing the name of a function, such as `$callable = 'strpos'`
+1. An array "callback" containing an object reference and the name of a method, such as `$callable = array(new myObject, 'myMethod')`
+1. A closure, such as `$callable = function() { .. };`
+
+When you pass a callable to `task()`, the API will take a splat of the remaining arguments and pass them into the function, method or closure. This is the easiest
+way to use the Task API and it's trivially easy to modify an existing, single-process application to begin doing certain types of work in the background. 
+
+### Passing a `Core_ITask` Object
+In more complicated scenarios, you may find that you want to encapsulate functionality that you want to run in the background in its own object. 
+
+* Encapsulation of the code that you want to run in the background as its own subroutine of your application. 
+* Structure `setup()` and `teardown()` methods that are invoked automatically, letting you keep your boilerplate code separate. 
+* Organize your project to make it easy to identify code that will be run in the background.
+
+The `Core_ITask` interface defines a few simple methods, including a single "entry point" that is invoked automatically in the background process. That `start()` method will be called right after the `setup()` method returns. 
+
+## Using Tasks
+
+PHP does not expose the ability to use threads in our applications. Developers should remember that every time you create a new task, a background process is forked. Forking has a meaningful overhead on the OS and you absolutely can impact the performance of the server if you fork too many tasks too quickly. Unlike the Worker API, the Task API does not have any throttling or intelligence, it's entirely the developer's responsibility to ensure they're using the Task API in a way that maintains stability in their application and in the server itself. 
+
+If you have a Task that is being called often -- and certainly if you're regularly calling a Task while the previous task(s) are still running -- you should consider turning the Task into a Worker. The worker API will let you define a maximum number of simultaneous tasks and once that's reached subsequent calls will be buffered until a worker process is available. By passing multiple jobs to an existing, persistant worker process it spreads the cost of forking that process across multiple calls. 
+
+## Examples
+
+For more examples, see the applications that use the Task API in the /Examples directory. 
+
+### Passing a Closure to the Task API
 **Since version 2.0**
 
-In this example we're passing a closure to the fork() method. It doesn't use any existing state, and we don't need to pass in any arguments or re-run the setup() method. But if we wanted to, those options are available when using a closure the same as they are when using a callback. 
+In this example we're passing a closure to the task() method. It doesn't use any existing state, we don't need to pass in any arguments, and we don't have any `setup()` or `teardown()` code to be run. 
 
 Note, though, that to use $this in a forked closure, in PHP 5.3, you cannot pass $this into a Closure's lexical scope. So you'll need to use a `$that = $this` hack, and pass `$that` to the closure in a `use($that)` clause. You can read more about this in the PHP documentation. 
 
-    $this->fork(function(){ 
+    $this->task(function(){ 
         $ftp = new Lib_Ftp;
         $ftp->open('ftp://backup/');
-        $ftp->cd('/summary_data/' . date('Ymd'));
         $ftp->put(BASE_PATH . '/../summary.dat');
         $ftp->close();
         @unlink(BASE_PATH . '/../summary.dat');
     });
 
 
-
-
-## Forking example using Callbacks
+### Forking example using Callbacks
 **Since version 1.1**
 
-There are several ways to define a callback in PHP, and all of them will work with the `fork()` method. Essentially, anything that [is_callable](http://us.php.net/manual/en/function.is-callable.php) will work just fine. (Note: Support for closures was added in v2.0)
+There are several ways to define a callback in PHP, and all of them will work with the Task API. Essentially, anything that [is_callable](http://us.php.net/manual/en/function.is-callable.php) will work just fine. 
 
 ### Example using a callback to an outside method
 
@@ -56,29 +81,16 @@ In this example we used MailChimp to send a "Congratulations" email when somebod
        if($has_queued_events)
        {
           $chimp = MailChimp::getInstance();
+          $callback = array($chimp, "sendNotification");
           foreach($auction_watcher->queue->find(array("type"=>"notification")) as $email) {
-              $callback = array($chimp, "sendNotification");
-              $params = array($email->event->id, $email->header(), $email->body());
-          
-              // Mailchimp will do DB queries, so we need to have a valid mysql connection in the child process. 
-              // send "true" as 3rd param to have the daemon re-run the setup() method after it forks.
-              $this->fork($callback, $params, true);
+              $this->task($callback, $email->event->id, $email->header(), $email->body());
           }
        }
     }
 
 ### Example using a callback to a method in your daemon class. 
 
-It's also a very common use-case to pass a method on the daemon class itself to `fork()`. It gives you the ability to call a method on your object, with all the shared state, in a parallel and non-blocking way. You could even imagine instances where sometimes a method is called in-process, and other times that same method is called in the background. 
-
-
-    protected function setup() {
-        // We do not need to connect to the database in the parent process -- only in child processes.
-        if ($this->is_parent() == false) {
-            $this->db = Mysql_Database::getInstance();
-            $this->db->connect('production');
-        }
-    }
+It's also a very common use-case to pass a method on the daemon class itself as a task. It gives you the ability to call a method on your object, with all the shared state, in a parallel and non-blocking way. You could even imagine instances where sometimes a method is called directly in-process, and other times that same method is called in the background using the Task API. 
 
     // Loop Interval at 1 second
     protected function execute() {
@@ -100,11 +112,16 @@ It's also a very common use-case to pass a method on the daemon class itself to 
     }
 
     protected function save_state() {
-        $events = $this->processed_events;
+        // Connect to the Database -- For clarity we could also implement this functionality as a Core_ITask object
+        // with the DB connection code in the `setup()` 
+        $this->db = Mysql_Database::getInstance();
+        $this->db->connect('production');
 
         if(!$this->db || !$this->db->connected()) {
             throw new DB_Exception('No Database Connection');
         }
+
+        $events = $this->processed_events;
 
         // If the update fails, dump the data to the log so at least we have a copy of it
         if (!$this->db->insertBatch($events)) {
