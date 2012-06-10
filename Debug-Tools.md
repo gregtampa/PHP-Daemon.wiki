@@ -1,5 +1,5 @@
 # Debug Tools 
-### Version 2.0
+**Version 2.0**
 
 ## Integrated Debug Console
 The Workers API includes an integrated debug console. This is tremendously useful to debug multi-process communication between your Daemon application and worker processes. You can read more about it in the [Debugging Workers](https://github.com/shaneharter/PHP-Daemon/wiki/Debugging-workers) guide. 
