@@ -141,7 +141,7 @@ All objects created by the `worker()` method (`$this->Api` in this case) are ins
      */
   ```
 
-* **`onReturn($callable)`** and **`onTimeout($callable)`**
+* **`onReturn($callable)` and `onTimeout($callable)`**
 
     Like an Ajax request, your daemon will be notified when a worker call returns or times-out. This is done by calling the onReturn and onTimeout callbacks, respectively. Like the worker itself, you can pass any Closure or Callback to the `onReturn()` and `onTimeout()` methods. When your callbacks are called, they are passed two arguments: A `stdClass` Call Struct and a logging closure that you can use to easily write to your application log from within your callback. 
 
