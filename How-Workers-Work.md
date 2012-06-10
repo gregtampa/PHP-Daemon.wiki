@@ -3,7 +3,7 @@
 
 ## From 30,000 feet - An outline
 
-* Internally, workers are just special [plugins](https://github.com/shaneharter/PHP-Daemon/wiki/Creating-and-Using-Plugins) built on top of the Task API. 
+* Internally, workers are just special [plugins](Creating-and-Using-Plugins) built on top of the Task API. 
 * As with Tasks, you pass-in a Closure, Callback, or Object. A container (implementing the Mediator design pattern) is created for your worker. 
 * As with Plugins, you also supply an alias for your worker. Afterwards your worker is available at that alias: `$this->MyAliasHere->someWorkerMethod()` 
 * The Mediator implements all of the Worker functionality -- adding a few relevant event listeners to the Daemon and using the Task API to perform the lowest-level process forking functionality. 
@@ -81,7 +81,7 @@ The hand-off of work is complete when the worker process reads the message off t
 
 ###Background Worker Processes
 
-The background worker processes themselves are little daemon applications. They are forked by the Mediator using the underlying Core_Daemon Task API. The Mediator, which implements the Core_ITask interface, passes itself to the `task()` method. If you're familiar with the [Task API](wiki/Task-API) you'll know that after forking into this new background process, the `Core_Worker_Mediator::setup()` method will be called, then the `start()` method. 
+The background worker processes themselves are little daemon applications. They are forked by the Mediator using the underlying Core_Daemon Task API. The Mediator, which implements the Core_ITask interface, passes itself to the `task()` method. If you're familiar with the [Task API](Task-API) you'll know that after forking into this new background process, the `Core_Worker_Mediator::setup()` method will be called, then the `start()` method. 
 
 The `Core_Worker_Mediator::start()` method enters its own event loop, and blocks waiting for a Call message to be passed from the Mediator. When a message is received it processes it, including sending messages back to the Mediator when appropriate, and then blocks again waiting for the next Call message. 
 
