@@ -212,7 +212,7 @@ A common scenario is to have a method in your Application class that you want to
 
 While you can also use a Callback on any other object or function, this is a common pattern beacuse, of course, that method can access the "main" class of your daemon application as `$this`. 
 
-**Using a Core_IWorker Object**
+**Using a `Core_IWorker` Object**
 
 When you use a `Core_IWorker` object, a reference to the mediator object will be set as `$this->mediator`. This gives you access to several methods in the mediator that are designed to be used by worker objects, as well as a way to access the application object. 
 
