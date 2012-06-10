@@ -7,6 +7,7 @@
 * By convention, the alias you give a worker should begin with an Upper-Case letter. 
 * You should always specify a plausible timeout value. See the [How Workers Work](How-Workers-Work) guide for in-depth technical reasoning behind this. 
 * You should take time to estimate the size of arguments passed-to and return arguments passed-from your workers. Add both of these together and multiply by 20 to determine how much memory you should allocate to the worker using its `malloc()` method. If you've under-allocated memory you will almost certainly experience reduced stability in your application. If the system thinks you've under-allocated it will write a warning to you application log. 
+* When creating `Core_IWorker` objects, note that you cannot have any public methods in your object that conflict with public methods in the `Core_Worker_Mediator` or `Core_Worker_ObjectMediator` classes (this excludes `setup()`, `teardown()`, `check_environment()`, and any other methods that you could be forced to implement to satisfy the `Core_IWorker` interface).
 
 ### Methods 
 
