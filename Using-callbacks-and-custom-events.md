@@ -1,5 +1,5 @@
 # Using Callbacks and Custom Events
-## Version 2.0
+**Version 2.0**
 
 ### Callbacks: What and Why
 Callbacks and custom events were introduced in v2.0 to give built-in API components and the applications built with them access to daemon state transitions with some level of decoupling. 
@@ -19,9 +19,11 @@ All built-in events are aliased as class constants in the `Core_Daemon` class.
 
   The static `getInstance` constructor starts daemon applications in INIT state. Callbacks you register to the state will be called immediately after plugins and workers are setup, before your daemon `setup()` method is called.
 
-* `Core_Daemon::ON_RUN`
+* `Core_Daemon::ON_PREEXECUTE` and `Core_Daemon::ON_POSTEXECUTE`
 
-  The `ON_RUN` callbacks are dispatched each time the daemon's main event loop iterates. This event is dispatched after system-level tasks are taken care of, and before your `execute()` method is called. You can use it to create new system-level services that run transparently to your application, split-up work that would normally be incongruously lumped together in the `execute()` method into their own objects and methods that register themselves and run in beautifully decoupled bliss. 
+  These callbacks are dispatched each time the daemon's main event loop iterates, right before and after your `execute()` method is called, respectively. The `PRE` event is dispatched after system-level tasks are taken care of, and before your `execute()` method is called. The `POST` right after. 
+
+  You can use it to create new system-level services that run transparently to your application, split-up work that would normally be incongruously lumped together in the `execute()` method into their own objects and methods that register themselves and run in beautifully decoupled bliss. 
 
 * `Core_Daemon::ON_FORK`
 
