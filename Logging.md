@@ -60,9 +60,13 @@ Date                  PID   Label         Message
 [2012-05-16 13:00:24] 16599              Loop duration, idle:  0.097553931342231, 0.90244606865777 (Mean Seconds)
 ```
 
-**Fatal Errors**
+**Logging Errors**
 
-The `Core_Daemon::fatal_error()` method does exactly what it says it does -- but it's worth mentioning here that the first argument passed to the method is expected to be a string log message and is passed to `log()` as the daemon is shut-down in response to the error condition. 
+Two helper methods exist to aid error logging in your applications: `Core_Daemon::error()` and `Core_Daemon::fatal_error()`. Each of these methods take the same arguments as the `log()` method, and do in fact pass them right on to the `log()` method for logging. 
+
+In both case, immediately after the error is logged, an `ON_ERROR` event is dispatched. This gives you the ability to attach callbacks to the event and build whatever error handling routine you want. 
+
+In the case of fatal errors, after the event is dispatched the process will exit with error code 1. If you're in a background process the exit will happen immediately. Otherwise it will attempt to automatically restart itself. 
 
 ### Gotchas
 
