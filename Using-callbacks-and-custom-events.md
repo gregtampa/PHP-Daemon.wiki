@@ -27,11 +27,15 @@ All built-in events are aliased as class constants in the `Core_Daemon` class.
 
 * `Core_Daemon::ON_FORK`
 
-  Dispatched before any processes are forked -- which could mean either that you've called `fork()` explicitly in your application to run a simple ad hoc background task, or that you're using the Workers api for parallel processing. Note, though: The workers API may fork unpredictably. It selects a forking strategy based on runtime variables, ranging from pre-forking a max number of worker processes to forking one at a time, on-demand as needed. 
+  Dispatched in your background process immediately after it is forked from your daemon, before any Task or Worker code is run.
 
 * `Core_Daemon::ON_PIDCHANGE`
 
   After processes are forked the system will dispatch an event to inform listeners that the PID has changed. This is important to you if you're caching the pid in a variable the way we do in lock plugins and the `Core_Daemon` class itself. 
+
+* `Core_Daemon::ON_IDLE`
+
+  When using a timer-based event loop (by setting the $loop_interval property), this event will be dispatched if there is idle time at the end of the loop. The library will perform necessary housekeeping tasks in this down time, and this event is dispatched to give your application a chance to do the same. Any remaining time after this event is completely dispatched will be spent in a `sleep()`. 
 
 * `Core_Daemon::ON_SHUTDOWN`
 
