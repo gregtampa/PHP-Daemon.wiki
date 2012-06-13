@@ -8,12 +8,12 @@ In PHP you cannot capture the `-9` signal: It will kill your script instantly. T
 
 * You could listen for a signal to direct the way your application runs; an example would be to start/stop listening on a socket or port.
 * You could dump runtime information or even serialize the application state on a `SIGTERM` or `SIGINT` (graceful shutdowns) so it can be restored afterwards. 
-* You could use signals in development to mimic various random or occasional events that will happen in production (you can see the use of signals in the `ExampleWorkers` daemon for a taste of that). 
+* You could use signals in development to mimic various random or occasional events that will happen in production (you can see the use of signals in the `Examples/PrimeNumbers` application for a taste of that). 
 
 ### Creating Signal Handlers
 To create your own signal handler, you should add a callback to the `ON_SIGNAL` event within your daemon's `setup()` method. [Read more about adding callbacks.](Using-Callbacks-And-Custom-Events)
 
-If you have simple needs, it might be easiest to just pass a closure to the `on()` method, like we've done in this example from the `ExampleWorkers` daemon: 
+If you have simple needs, it might be easiest to just pass a closure to the `on()` method, like we've done in this example from the `PrimeNumbers` daemon: 
 
 ```
         protected function setup()
