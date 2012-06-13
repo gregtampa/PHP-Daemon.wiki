@@ -16,9 +16,7 @@ To create your own signal handler, you should add a callback to the `ON_SIGNAL` 
 If you have simple needs, it might be easiest to just pass a closure to the `on()` method, like we've done in this example from the `ExampleWorkers` daemon: 
 
 ```
-    protected function setup()
-    {
-        if ($this->is_parent())
+        protected function setup()
         {
             $that = $this;
             $this->on(Core_Daemon::ON_SIGNAL, function($signal) use($that) {
@@ -35,7 +33,6 @@ If you have simple needs, it might be easiest to just pass a closure to the `on(
                 }
             });
       }
-    }
 ```
 
 If you need a more nuanced signal handler, it might be best to create a class or method to handle it and supply a callback in the `on()` call. 
