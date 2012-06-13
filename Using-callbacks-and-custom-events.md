@@ -35,7 +35,11 @@ All built-in events are aliased as class constants in the `Core_Daemon` class.
 
 * `Core_Daemon::ON_IDLE`
 
-  When using a timer-based event loop (by setting the $loop_interval property), this event will be dispatched if there is idle time at the end of the loop. The library will perform necessary housekeeping tasks in this down time, and this event is dispatched to give your application a chance to do the same. Any remaining time after this event is completely dispatched will be spent in a `sleep()`. 
+  When using a timer-based event loop (by setting the $loop_interval property), this event will be dispatched if there is idle time at the end of the loop. 
+
+  In applications that do not use loop_interval, the Core_Daemon::idle_probability value is used to dispatch the ON_IDLE event periodically. The probability value can be modified in your application: Increase it to run ON_IDLE events more often. You can set it to 0 to turn off automatic dispatch of ON_IDLE events, but only do this if you intend to dispatch them manually. The library uses ON_IDLE to run periodic housekeeping tasks.
+
+  The library will perform necessary housekeeping tasks in this down time, and this event is dispatched to give your application a chance to do the same. Any remaining time after this event is completely dispatched will be spent in a `sleep()`. 
 
 * `Core_Daemon::ON_SHUTDOWN`
 
