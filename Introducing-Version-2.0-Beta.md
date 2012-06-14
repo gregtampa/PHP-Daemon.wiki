@@ -2,6 +2,10 @@
 
 *This was copied from the front page so we can have a place to keep beta users informed as we finish development and testing and prepare for the v2.0 release*
 
+#### Version 2.0 Released [5/25/2012]
+* All Version 2.0 Features Are Released.
+* All outstanding issues have been closed. 
+
 #### Version 2.0 Update [5/10/2012]
 * Pushes are slightly less frequent now as remaining bugs and issues are more complex. 
 * A USABLE version has been pushed today. You should be able to use this to develop daemons with little to no issues. Future pushes will retain stability. 
