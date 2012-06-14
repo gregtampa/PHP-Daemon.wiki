@@ -14,22 +14,22 @@ Next, create a new application class. This class will extend `Core_Daemon`. If y
 
 The `Core_Daemon` base class is abstract: You will need to implement a few protected class properties and methods in your application class. The PHP Simple Daemon idiom is to set these in your class definition. Your daemon class **does not need and should not implement a  `__construct` method.** 
 
-1. `$loop_interval`
+1. `protected $loop_interval = 2.5`
 
     *If you're building a server or using a blocking api in your event loop like socket_listen or LibEvent, you should omit this.*
 
     How often (in seconds) should your `execute()` method be called. For example, you could have it run every second, or every 5 seconds, or every 60 seconds, etc. If your `execute()` method takes longer than `$loop_interval` to return, an error will be logged. 
 
-1. `$idle_probability`
+1. `protected $idle_probability = 0.1`
 
     *If you're building a timer-based daemon using a `$loop_interval`, you should omit this.*
 
     The probability (from 0.0 to 1.0) that garbage collection and other `ON_IDLE` tasks will run during this iteration of the event loop. 
 
-1. `$auto_restart_interval`
-    How often (in seconds) should the application restart itself? This will only be activated if you run in daemon mode (`-d` at the commandline.) If you omit, the application will restart every 24 hours. 
+1. `protected $auto_restart_interval = 60 * 60 * 2`
+    How often (in seconds) should the application restart itself? This will only be activated if you run in daemon mode (`-d` at the commandline.) If you omit, the application will restart every 8 hours. 
 
-1. `$install_instructions`
+1. `protected $install_instructions = array()`
     This is an array of plain-text instructions that will be displayed when you pass `-i` at the command prompt. Gives administrators and other users the information they may need to run your daemon. Optional, but encouraged. 
 
         protected $install_instructions = array (
