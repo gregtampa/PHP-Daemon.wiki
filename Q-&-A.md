@@ -31,6 +31,7 @@ The `Core_Daemon` base class is abstract: You will need to implement a few prote
     How often (in seconds) should the application restart itself? This will only be activated if you run in daemon mode (`-d` at the commandline.) If you omit, the application will restart every 8 hours. 
 
 1. `protected $install_instructions = array();`
+
     This is an array of plain-text instructions that will be displayed when you pass `-i` at the command prompt. Gives administrators and other users the information they may need to run your daemon. Optional, but encouraged. 
 
         protected $install_instructions = array (
