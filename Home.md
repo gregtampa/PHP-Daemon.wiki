@@ -8,7 +8,6 @@
 ## Getting Started
 * [Quick Start Guide](wiki/Q-&-A)
 * [Application Startup Explained](wiki/Daemon-Startup-Order-Explained)
-* [The Event Loop](wiki/Event-Loop)
 * [Plugins](wiki/Creating-and-Using-Plugins)
 * [Signal Handlers](wiki/Creating-Custom-Signal-Handlers)
 * [Logging](wiki/Logging)
