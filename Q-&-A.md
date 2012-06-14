@@ -38,7 +38,7 @@ The `Core_Daemon` base class is abstract: You will need to implement a few prote
                       'Create /var/log/mydaemon directory with 0755 with write access for the application',
                       'Setup sendmail'
                       'Update config.ini with production database credentials'
-                  )
+                  );
 
 **Create a `setup_plugins()` Method**
 
