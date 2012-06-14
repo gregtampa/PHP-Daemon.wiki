@@ -2,7 +2,7 @@
 1. I strive to keep the code itself clean and very well commented. These docs are designed as a compliment to reading the code. 
 1. Pull Requests of all kinds are appreciated and will be merged-in if they fit the project guidelines, which right now are very brief:
   * Convention over Configuration
-  * No *forced* dependencies to 3rd party PHP code. Pecl is OK, Pear is not. Anything else must be optional for developers, implemented as a Plugin or in the `Library` directory. 
+  * No *forced* dependencies to 3rd party PHP code. Pecl is OK, Pear is not. Anything else must be optional for developers, implemented as a Plugin or in the `Core/Library` directory. 
   * Stability > Simplicity > Consistency > Feature Count. The only thing more important to me than Simplicity is `he stability of the library. Simplicity is non-negotiable. 
 
 ## Getting Started
