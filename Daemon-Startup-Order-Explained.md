@@ -18,7 +18,7 @@ It's important to understand what happens when your Daemon is started. It will l
   * If you implemented this, it will be called next. Workers will be created. 
   * Worker lifecycle -- including `teardown()` will be handled implicitly. 
 
-1. **`Core_Daemon::check_environment()`**
+1. **`check_environment()`**
     * This method ensures your system has the capability to run applications built on this library. 
     * It will check things like PHP version, presence of essential PHP extensions, etc.
     * It will call the `check_environment()` methods on all loaded Plugins and Workers to ensure their minimum requirements are met. 
