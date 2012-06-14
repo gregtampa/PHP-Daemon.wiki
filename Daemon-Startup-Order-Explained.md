@@ -24,7 +24,7 @@ It's important to understand what happens when your Daemon is started. It will l
     * It will call the `check_environment()` methods on all loaded Plugins and Workers to ensure their minimum requirements are met. 
     * You can add your own requirements by overloading this method, building an array of error messages, and passing up that array to `parent::check_environment()`. Passing up an empty array is interpreted as successful. 
 
-1. **`init()`**
+1. **`Core_Daemon::init()`**
     * Setup signal handlers 
     * Call the `setup()` methods on all the loaded Plugins and Workers 
     * Fire the `ON_INIT` event 
