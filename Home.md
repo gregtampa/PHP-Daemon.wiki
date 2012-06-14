@@ -3,7 +3,7 @@
 1. Pull Requests of all kinds are appreciated and will be merged-in if they fit the project guidelines, which right now are very brief:
   * Convention over Configuration
   * No *forced* dependencies to 3rd party PHP code. Pecl is OK, Pear is not. Anything else must be optional for developers, implemented as a Plugin or in the `Core/Library` directory. 
-  * Stability > Simplicity > Consistency > Feature Count. The only thing more important to me than Simplicity is `he stability of the library. Simplicity is non-negotiable. 
+  * Stability > Simplicity > Consistency > Feature Count. The only thing more important to me than Simplicity is the stability of the library. Simplicity is non-negotiable. 
 
 ## Getting Started
 * [Quick Start Guide](wiki/Q-&-A)
