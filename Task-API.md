@@ -9,6 +9,7 @@ You can run code in a background process with literally a single line of code: A
 
 ### Passing a `Callable`
 In PHP, a Callable can take three primary forms: 
+
 1. A string "callback" containing the name of a function, such as `$callable = 'strpos'`
 1. An array "callback" containing an object reference and the name of a method, such as `$callable = array(new myObject, 'myMethod')`
 1. A closure, such as `$callable = function() { .. };`
