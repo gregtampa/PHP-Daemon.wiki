@@ -46,7 +46,9 @@ All built-in events are aliased as class constants in the `Core_Daemon` class.
   The `ON_SHUTDOWN` event is dispatched as the daemon begins its shutdown process -- before any plugin or worker `teardown()` methods are called. 
 
 ### Callbacks
-You can add callbacks to these events very easily using the `on()` method. The first argument is the event, the second is a closure or callback. 
+You can add callbacks to these events very easily using the `on()` method. The first argument is the event, the second is a closure or callback. The third argument is an optional throttle length. You can supply a throttle value, in seconds, if you want to limit the rate at which your callback is called even if your given event is dispatched frequently.
+
+For example, your application may dispatch an `ON_IDLE` event every iteration if your `execute()` method runs quicker than your `$loop_interval.` And maybe you have a method that will delete old records from a database table that you'd like to run when the application has a few idle seconds. But you don't want that delete query run every second just because you happen to have idle time. In this example, you could throttle it at 60 seconds, or even longer, 
 
 The `on()` method returns a callback tuple that can be used later to turn off the callback using the `off()` method. 
 
