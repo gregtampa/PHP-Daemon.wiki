@@ -199,6 +199,31 @@ PrimeNumbers:
 $this->PrimeNumbers->inline()->sieve(1000, 2000); // Find all the prime numbers between 1000 and 2000
 ```
 
+### Interacting with Workers at Runtime
+
+In all applications, sending a `SIGUSR1` (`kill -10`) signal will print a block of current runtime details to the log file. If your application uses the Worker API, each worker will also respond to that signal and dump current runtime stats for each method and cumulative error counts. 
+
+  Here is an example from the `PrimeNumbers` application: 
+
+  ```
+---------------------------------------------------------------------------------------------------
+Worker Runtime Statistics
+---------------------------------------------------------------------------------------------------
+	 Method Duration      Status           Mean     Median      Count
+	 ================================================================
+	 primes_among         Called        0.02893    0.00000        285
+	 primes_among         Running       0.00106    0.00086        285
+	 sieve                Called        0.00010    0.00000         96
+	 sieve                Running       3.36055    2.92625         96
+
+	 Error Type      Count
+	 =====================
+	 Communication       0
+	 Corruption          0
+	 Catchall            0
+
+  ```
+
 ## Building Workers 
 
 As mentioned elsewhere, and similar to Task API, when you create a worker you can pass either a Callable or an instance of Core_IWorker. When using a Callable, there is no supplied way to interact with the mediator or your application. 
