@@ -9,11 +9,13 @@ We've built prototype branches that integrate Log4php and Zend Framework log int
 
 ### Deconstructing the `log()` method 
 
-`public function log($message, $label = '')`
+`public function log($message, $label = '', $indent = 1)`
 
 The `Core_Daemon::log()` method has a simple job and a simple (if slightly obtuse) implementation: Accept a string and print a formatted log entry. 
 
 The `$label` parameter is used by Workers and Plugins to identify the source of the message to make the combined log file easier to comprehend. You can supply your own labels for the same purpose when logging from different parts of your application. Labels will be truncated at 12 chars. 
+
+The `$indent` parameter gives you a very easy way to write tab-spaced output to the log. Messages you pass to the `log()` method are trimmed of leading and trailing whitespace. Pass an `$indent` argument to indent your message. Will indent every line of a multi-line or formatted message. 
 
 ### Logging Messages in your Application
 
