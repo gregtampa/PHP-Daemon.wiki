@@ -29,7 +29,28 @@ As you build your applications, and before you realize you even have a defect, y
 
    You can see how we use signals in the ExampleWorkers daemon to trigger jobs to be sent to a worker. Note that when we receive a signal, we set a flag, and that flag is checked the next time your execute() method is called (In that case it's once every 3 seconds). The reason we don't just call the worker right inside the closure we pass to `$this->on()` is because if we were to do that, the signal handler wouldn't actually be returned until you're finished with the work. In PHP signal handlers are non re-entrant. For that reason, we want to do as little as possible inside the signal handler itself. 
 
-1. In addition to custom signals, your PHPSD processes will respond to SIGUSR1 (aka `kill -10`). When you send that dump signal to any PHPSD process, it will gather a ton of state information about the daemon at that moment and dump it to the log file.
+1. In all applications, sending a `SIGUSR1` (`kill -10`) signal will print a block of current runtime details to the log file. When using the Worker API, each worker in your application will also respond to the signal and dump current runtime stats for each method and its cumulative error counts. 
+
+  Here is an example from the `PrimeNumbers` application: 
+
+  ```
+---------------------------------------------------------------------------------------------------
+Worker Runtime Statistics
+---------------------------------------------------------------------------------------------------
+	 Method Duration      Status           Mean     Median      Count
+	 ================================================================
+	 primes_among         Called        0.02893    0.00000        285
+	 primes_among         Running       0.00106    0.00086        285
+	 sieve                Called        0.00010    0.00000         96
+	 sieve                Running       3.36055    2.92625         96
+
+	 Error Type      Count
+	 =====================
+	 Identifier          0
+	 Corruption          0
+	 Catchall            0
+
+  ```
 
 1. It's also helpful to invest some time as you develop your daemon to create your own scripts and tooling that you can use to accomplish monitoring and interaction. Some basic examples are included in the /scripts directory. For example, if you use the `run_*` scripts there to run the application you can then also use the `signal` script to easily send signals without having to lookup the current PID. 
 
@@ -107,7 +128,6 @@ It's important to understand that the console itself is not running in its own p
 In this way it's useful to add a simple signal handler to your daemon, and use the signal console as a way to manipulate your daemon when it's not at a breakpoint. 
 
 You *can* repeat the last command you sent by pressing the "up" arrow and submitting. It will display the ASCII "up" character, not the last command you types, but the daemon interprets that correctly. You can only use this to replay the last command, though: A command history is not kept the way you're familiar with at a bash prompt. 
-
 
 
 
