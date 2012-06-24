@@ -19,7 +19,7 @@ Your plugins do not have to implement a constructor, but doing so can be useful:
 
 * **`check_environment()`**
 
-This method is called during the (startup process)[Daemon-Startup-Order-Explained]. It's expected to ensure that any dependencies are satisfied. Each plugin and worker should ensure that its own requirements are met. 
+This method is called during the [startup process](Daemon-Startup-Order-Explained). It's expected to ensure that any dependencies are satisfied. Each plugin and worker should ensure that its own requirements are met. 
 
 * **`setup()`**
 
