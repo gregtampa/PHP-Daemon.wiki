@@ -49,7 +49,7 @@ The `Core_Daemon` base class is abstract: You will need to implement a few prote
 **Create a `setup_workers()` Method**
 
 * Optional, omit this method if you're not using the Worker API in your application.
-* Use this method to setup any workers. See (related documentation)[Worker-API] for more information.
+* Use this method to setup any workers. See  (related documentation)[Worker-API] for more information.
 
 **Create a `setup()` Method**
 
