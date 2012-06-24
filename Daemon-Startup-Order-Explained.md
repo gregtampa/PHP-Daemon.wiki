@@ -6,7 +6,7 @@ It's important to understand what happens when your Daemon is started. It will l
 1. **`Core_Daemon::__construct()`**
     * Parse any command-line options that were passed. If `-H`, `-i`, or `-I` were passed in, the request will be handled and the daemon will exit without ever returning from the constructor. 
     * If the -d option was passed in, the process will detach from your shell and begin running in the background. 
-    * You will not need, and should not implement, a `__construct` method in your application class. See the (Quick Start Guide)[Q&A] for more details.
+    * You will not need, and should not implement, a `__construct` method in your application class. See the [Quick Start Guide](Q&A) for more details.
 
 1. **`setup_plugins()`**
     * If you implemented this method in your daemon, it will be called next. The plugins will be instantiated and their constructors will be called. 
