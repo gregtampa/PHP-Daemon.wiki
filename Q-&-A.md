@@ -49,13 +49,13 @@ The `Core_Daemon` base class is abstract: You will need to implement a few prote
 **Create a `setup_workers()` Method**
 
 * Optional, omit this method if you're not using the Worker API in your application.
-* Use this method to setup any workers. See  (related documentation)[Worker-API] for more information.
+* Use this method to setup any workers. See  [related documentation](worker-api) for more information.
 
 **Create a `setup()` Method**
 
 * Required. Implement any run-once functionality. 
 * If your application uses database connections, listens to message queues, etc, this is where you should set that all up.  
-* Setup any (event handlers)[Using-Callbacks-And-Custom-Events] using the `on()` method. 
+* Setup any [event handlers](using-callbacks-and-custom-events) using the `on()` method. 
 * *(Upgrade Note: In v2.0, this method is not called in background processes and using `$this->is_parent()` is no longer necessary or encouraged)*
 
 **Create an `execute()` Method**
