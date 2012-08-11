@@ -5,7 +5,7 @@ The Tasks API in v2.0 makes it trivially easy to create ad-hoc background proces
 
 ## The `Core_Daemon::task()` Method
 
-You can run code in a background process with literally a single line of code: A call to the `Core_Daemon::task()` method. Its first argument is the Callable or object you want to run in the parallel process. And when you use a callable, any additional arguments passed to `task()` are passed to the method call when it is invoked in the background process. 
+You can run code in a background process with literally a single line of code: A call to the `Core_Daemon::task()` method. Its first argument is the Callable or object you want to run in the parallel process. And when you use a callable, any additional arguments passed to `task()` are passed thru as arguments when the call is invoked in the background process. 
 
 ### Passing a `Callable`
 In PHP, a Callable can take three primary forms: 
