@@ -174,7 +174,7 @@ $this->GetFactors(mt_rand(1000,10000));
 
 As always, the Mediator intercepts the call, serializes it, and passes it to the closure you supplied, now running smoothly in a background process. 
 
-However, when you use a Core_IWorker object, all of that objects methods will be exposed through the Mediator as worker objects that you can run in the background process. In the `Examples/Prime_Numbers` application, for example, the `Primes` class exposes 3 methods: `is_prime`, `primes_among`, and `sieve`. You can call any of these methods. For example: 
+However, when you use a Core_IWorker object, all of that objects methods will be exposed through the Mediator as worker methods that you can run in the background process. In the `Examples/Prime_Numbers` application, for example, the `Primes` class exposes 3 methods: `is_prime`, `primes_among`, and `sieve`. You can call any of these methods. For example: 
 
 ```
 $this->PrimeNumbers->sieve(1000, 2000); // Find all the prime numbers between 1000 and 2000
