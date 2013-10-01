@@ -1,7 +1,7 @@
 We're planning to start working on a 2.2 release in October with an alpha hopefully by the new year. I'm open to any feedback on direction and priority. 
 
 ### PHP-Daemon 2.2 Release Plan
-* Improved error handling in worker processes. Currently if a worker process dies the job is not retried until the timeout is reached. Instead by listening to the SIGCHLD the worker sends to the parent on exit the mediator can be informed instantly of the error condition. Big thanks to @soulhunter for doing some research and a proof of concept on this. 
+* Improved error handling in worker processes. Currently if a worker process dies the job is not retried until the timeout is reached. Instead by listening to the SIGCHLD the worker sends to the parent on exit the mediator can be informed instantly of the error condition. Big thanks to @soulhunter1987 for doing some research and a proof of concept on this. 
 
 * Namespace the code (along with possibly changing the directory structure). 
 
