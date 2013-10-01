@@ -1,8 +1,8 @@
-1. This documentation is in-progress. I would gladly accept any help to fill it out or fix typos and grammatical errors. 
+1. This documentation is always a work in-progress. 
 1. I strive to keep the code itself clean and very well commented. These docs are designed as a complement to reading the code. 
 1. Pull Requests of all kinds are appreciated and will be merged-in if they fit the project guidelines, which right now are very brief:
   * Convention over Configuration
-  * No *forced* dependencies to 3rd party PHP code. Pecl is OK, Pear is not. Anything else must be optional for developers, implemented as a Plugin or in the `Core/Library` directory. 
+  * As few dependencies as possible. 
   * Stability > Simplicity > Consistency > Feature Count. The only thing more important to me than Simplicity is the stability of the library. Simplicity is non-negotiable. 
 
 ## Getting Started
@@ -19,3 +19,6 @@
 * [The Worker API](wiki/Worker-API)
 * [The Worker API - How Named Workers Work](wiki/How-Workers-Work)
 * [The Worker API - Debugging Workers](wiki/Debugging-workers)
+
+## Updates
+* [Version 2.2 Planning](wiki/version-2.2)
