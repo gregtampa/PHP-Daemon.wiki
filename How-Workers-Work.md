@@ -73,9 +73,10 @@ A design goal of the Worker API has been to allow you to call worker methods tra
 
 Behind the scenes, this is made possible by the inter-process communication (IPC) that is handled by the Mediator. At the most basic level, the Mediator uses 2 features (shm and msg) bundled with the [PHP Semaphore Functions](http://www.php.net/manual/en/ref.sem.php). 
 
-When a Call Struct is encoded to be sent to the background worker, a 2-step process is initiaed behind the scenes: 
+When a Call Struct is encoded to be sent to the background worker, a 2-step process is initiated behind the scenes: 
+
 1. The call struct is serialized and written to shared memory. The ID of the call struct is used as the memory address. 
-1. After we confirm the struct was written to memory, we write a message on a queue unique to this worker pool. The message has several relavent details: the ID of the call struct, the status, the status timestamp. 
+1. After we confirm the struct was written to memory, we write a message on a queue unique to this worker pool. The message has several relevent details: the ID of the call struct, the status, the status timestamp. 
 
 The hand-off of work is complete when the worker process reads the message off the queue and then reads the serialized call struct from the referenced address. 
 
